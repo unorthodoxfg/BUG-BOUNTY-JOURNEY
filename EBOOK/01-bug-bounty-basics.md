@@ -159,6 +159,59 @@ each other
 receiving unencrypted HTTP requests
 - common port is 443,
 which is used for encrypted HTTPS requests.
-- 
+- TCP
+communication can happen on any port, depending on how an
+administrator configures an application.
+- You can establish your own TCP connection to a website on port 80
+by opening your terminal and running nc <IP ADDRESS> 80.
+- This line uses the Netcat utility nc command to create a network connection for
+reading and writing messages.
 
+Step 4 : Sending an HTTP Request
+- if the connection
+in step 3 is successful, your browser should prepare and send an HTTP
+request,
+
+➊ GET / HTTP/1.1
+➋ Host: www.google.com
+➌ Connection: keep-alive
+➍ Accept: application/html, */*
+➎ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+(KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36
+Listing 1-1: Sending an HTTP request
+
+- we’ve received an HTTP response with the status code 200 ➊
+adhering to HTTP/1.1.
+- status code is important because it
+indicates how the server is responding
+- defined by RFC, these
+codes typically have three-digit numbers that begin with 2, 3, 4, or 5.
+- Although there is no strict requirement for servers to use specific codes,
+2xx codes typically indicate a request was successful
+
+- Because there is no strict enforcement of how a server implements its
+use of HTTP codes, you might see some applications respond with a
+200
+- even though the HTTP message body explains there was an
+application error.
+- HTTP message body is the text associated with a
+request or response
+- In this case, we’ve removed the content and
+replaced it with --snip-- because of how big the response body from
+Google is.
+- This text in a response is usually the HTML for a web page
+but could be JSON for an application programming interface, file
+contents for a file download, and so on.
+
+- The Content-Type header ➋ informs the browsers of the body’s
+media type.
+- The media type determines how a browser will render
+body contents.
+- browsers don’t always use the value returned from
+an application; instead, browsers perform MIME sniffing, reading the
+first bit of the body contents to determine the media type for
+themselves.
+- Applications can disable this browser behavior by including
+the header X-Content-Type-Options: nosniff, which is not included in the
+preceding example
 
